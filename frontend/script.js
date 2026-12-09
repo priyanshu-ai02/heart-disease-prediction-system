@@ -1,4 +1,4 @@
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "https://heart-disease-prediction-system-my7j.onrender.com";
 
 // Keep every form field in one definition list so the form stays consistent.
 const fields = [

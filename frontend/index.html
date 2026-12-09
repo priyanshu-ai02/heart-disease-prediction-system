@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Educational heart prediction demo frontend.">
+  <title>HEART PREDICTION DEMO</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">HP</div>
+        <div><strong>HEART PREDICTION DEMO</strong><span>Educational demo</span></div>
+      </div>
+      <nav class="menu" aria-label="Main menu">
+        <button class="menu-button active" data-page="new" type="button">New prediction</button>
+        <button class="menu-button" data-page="history" type="button">History</button>
+        <button class="menu-button" data-page="about" type="button">About</button>
+      </nav>
+      <div class="sidebar-status">
+        <span class="status-label">Backend status</span>
+        <span id="status-pill" class="status-pill status-checking">Checking...</span>
+        <p id="status-detail" class="muted small">Connecting to the local API.</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="topline">
+        <span>HEART MODEL LAB</span>
+        <span class="topline-note">Local FastAPI connection</span>
+      </div>
+
+      <section id="page-new" class="page-section">
+        <header class="hero">
+          <p class="eyebrow">PREDICTION WORKSPACE</p>
+          <h1>New prediction</h1>
+          <p>Enter the sample values and ask the model for its class output.</p>
+        </header>
+        <div class="notice" role="note">
+          <strong>Educational demo only. This is NOT a medical diagnosis.</strong>
+          <p>Field meanings and ranges are assumed from the UCI heart dataset and have not been verified against this model.</p>
+        </div>
+
+        <form id="prediction-form" novalidate>
+          <div class="form-groups">
+            <section class="card form-group">
+              <h2>Person</h2>
+              <p class="group-description">Basic profile and chest-pain code.</p>
+              <div id="person-fields" class="field-list"></div>
+            </section>
+            <section class="card form-group">
+              <h2>Blood and heart</h2>
+              <p class="group-description">Blood measurements and resting heart values.</p>
+              <div id="blood-fields" class="field-list"></div>
+            </section>
+            <section class="card form-group">
+              <h2>Exercise test</h2>
+              <p class="group-description">Exercise response and additional codes.</p>
+              <div id="exercise-fields" class="field-list"></div>
+            </section>
+          </div>
+          <div class="form-actions">
+            <button id="predict-button" class="button primary" type="submit">Predict</button>
+            <p id="form-message" class="inline-message" role="alert"></p>
+          </div>
+        </form>
+
+        <section id="result-card" class="card result hidden" aria-live="polite">
+          <p class="eyebrow">MODEL RESPONSE</p>
+          <h2 id="result-title">Model output: Class 0</h2>
+          <p id="result-id" class="result-meta"></p>
+          <p id="result-time" class="result-meta"></p>
+          <p class="small muted">Class meaning is not interpreted here. This output is not a diagnosis.</p>
+        </section>
+      </section>
+
+      <section id="page-history" class="page-section hidden">
+        <header class="hero">
+          <p class="eyebrow">SAVED RECORDS</p>
+          <h1>Prediction history</h1>
+          <p>Review saved model outputs and the input values used for each record.</p>
+        </header>
+        <div class="notice" role="note"><strong>Educational demo only. This is NOT a medical diagnosis.</strong></div>
+        <div class="stats-grid">
+          <article class="card stat-card"><span>Total records</span><strong id="stat-total">0</strong></article>
+          <article class="card stat-card"><span>Class 0</span><strong id="stat-class0">0</strong></article>
+          <article class="card stat-card"><span>Class 1</span><strong id="stat-class1">0</strong></article>
+        </div>
+        <section class="card chart-card">
+          <h2>Class counts</h2>
+          <p class="muted small">Bar heights show counts, not probability or risk.</p>
+          <div class="chart-bars">
+            <div class="bar-column">
+              <span id="bar-value-0" class="bar-value">0</span>
+              <div class="bar-track"><div id="bar-0" class="bar-fill"></div></div>
+              <span>Class 0</span>
+            </div>
+            <div class="bar-column">
+              <span id="bar-value-1" class="bar-value">0</span>
+              <div class="bar-track"><div id="bar-1" class="bar-fill"></div></div>
+              <span>Class 1</span>
+            </div>
+          </div>
+        </section>
+        <section class="card history-card">
+          <div class="history-heading">
+            <div><h2>Saved predictions</h2><p class="muted small">Select a record to delete it.</p></div>
+            <button id="refresh-history" class="button secondary" type="button">Refresh</button>
+          </div>
+          <div id="history-message" class="success-message hidden" role="status"></div>
+          <div id="empty-state" class="empty-state hidden">Nothing saved yet</div>
+          <div id="table-wrap" class="table-wrap hidden">
+            <table>
+              <thead id="history-head"></thead>
+              <tbody id="history-body"></tbody>
+            </table>
+          </div>
+          <div class="delete-all-row">
+            <label class="confirm-label" for="confirm-delete-all"><input id="confirm-delete-all" type="checkbox"> I confirm I want to delete all records</label>
+            <button id="delete-all-button" class="button danger" type="button" disabled>Delete all</button>
+          </div>
+        </section>
+      </section>
+
+      <section id="page-about" class="page-section hidden">
+        <header class="hero">
+          <p class="eyebrow">PROJECT DETAILS</p>
+          <h1>About this demo</h1>
+          <p>A small frontend for exploring a locally hosted prediction API.</p>
+        </header>
+        <div class="notice" role="note"><strong>Educational demo only. This is NOT a medical diagnosis.</strong></div>
+        <div class="about-grid">
+          <article class="card about-card"><div class="about-icon">01</div><h2>Frontend</h2><p>Plain HTML, CSS, and JavaScript. The browser sends numeric inputs to the API and displays the returned class.</p></article>
+          <article class="card about-card"><div class="about-icon">02</div><h2>Backend FastAPI</h2><p>The local API validates inputs, runs the model, and provides health, prediction, history, and statistics endpoints.</p></article>
+          <article class="card about-card"><div class="about-icon">03</div><h2>Database SQLite</h2><p>Prediction records are saved by the backend and can be reviewed or deleted from the History section.</p></article>
+        </div>
+        <section class="card model-note">
+          <h2>Model note</h2>
+          <p>The UI displays only <strong>Class 0</strong> or <strong>Class 1</strong>. Their meaning is not assumed to be good or bad, and no percentage is shown. The field meanings and ranges are assumed from the UCI heart dataset, not verified from the model itself.</p>
+          <p class="small muted">If the backend is not running, start it from the backend folder using the command shown in the status panel.</p>
+        </section>
+      </section>
+
+      <footer class="footer-note">Educational demo only. This is NOT a medical diagnosis.</footer>
+    </main>
+  </div>
+</body>
+</html>

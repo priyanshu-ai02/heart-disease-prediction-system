@@ -56,7 +56,7 @@ heart-disease-prediction-system/
 
 1. Clone the repository
 
-git clone https://github.com/YOUR_USERNAME/heart-disease-prediction-system.git
+git clone  priyanshu-ai02/heart-disease-prediction-system
 
 2. Navigate to the project directory
 
@@ -106,8 +106,8 @@ This project is collaboratively developed by three members.
 
 Team Member| Contribution
 Priyanshu Singh| Backend Development
-[Member 2]| Frontend Development
-[Member 3]| Machine Learning Model
+[Mishra Vedant Satish]| Frontend Development
+[Kilak Pandey]| Machine Learning Model
 
 ⚠️ Disclaimer
 

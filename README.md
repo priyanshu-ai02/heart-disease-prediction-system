@@ -105,9 +105,14 @@ http://localhost:8000/docs
 This project is collaboratively developed by three members.
 
 Team Member| Contribution
+
 Priyanshu Singh| Backend Development
-[Mishra Vedant Satish]| Frontend Development
-[Kilak Pandey]| Machine Learning Model
+
+Mishra Vedant Satish| Frontend Development
+
+Kilak Pandey| Machine Learning Model
+
+Krishna Nath | Graphics and UI/UX 
 
 ⚠️ Disclaimer
 
